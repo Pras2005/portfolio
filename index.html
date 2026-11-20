@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prasad Desale — Systems, Applied AI &amp; Spatial Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="is-scope">
+  <canvas id="stage" aria-label="Interactive 3D orbital starship showcase"></canvas>
+
+  <!-- 2.39:1 Theatrical Scope Frame -->
+  <div class="scope-bar scope-top" aria-hidden="true"></div>
+  <div class="scope-bar scope-bottom" aria-hidden="true"></div>
+
+  <!-- Loader -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-title">Prasad Desale</div>
+      <div class="loader-track">
+        <div class="loader-fill" id="loader-fill"></div>
+      </div>
+      <div class="loader-meta">
+        <span id="loader-status">Loading orbital scene</span>
+        <span class="mono" id="loader-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiet Single-Row Navigation -->
+  <header class="topbar">
+    <a href="#act-arrival" class="brand">Prasad Desale</a>
+
+    <nav class="chapter-nav" aria-label="Portfolio sections">
+      <button type="button" class="chapter-btn is-active" data-jump="0">Overview</button>
+      <button type="button" class="chapter-btn" data-jump="0.25">Work</button>
+      <button type="button" class="chapter-btn" data-jump="0.50">Research</button>
+      <button type="button" class="chapter-btn" data-jump="0.75">Background</button>
+      <button type="button" class="chapter-btn" data-jump="1">Contact</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" id="sound-toggle" class="nav-link-btn" aria-pressed="false">
+        Sound off
+      </button>
+      <button type="button" id="director-toggle" class="nav-btn" aria-expanded="false" aria-controls="director-drawer">
+        Controls
+      </button>
+    </div>
+  </header>
+
+  <!-- Collapsible Scene Controls -->
+  <aside id="director-drawer" class="director-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Scene controls</h2>
+      <div class="drawer-head-right">
+        <span class="fps-readout mono" id="fps-readout">-- fps</span>
+        <button type="button" id="director-close" class="icon-btn" aria-label="Close scene controls">×</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <span class="drawer-label">Render quality</span>
+      <div class="seg-row">
+        <button type="button" class="seg-btn is-active" data-quality="fast">Fast (60 fps)</button>
+        <button type="button" class="seg-btn" data-quality="cinema">Cinema</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <span class="drawer-label">Flagship hull</span>
+      <div class="seg-row">
+        <button type="button" class="seg-btn is-active" data-flagship="imperial">Imperial</button>
+        <button type="button" class="seg-btn" data-flagship="venator">Venator</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <span class="drawer-label">Venator finish</span>
+      <div class="seg-row">
+        <button type="button" class="seg-btn is-active" data-livery="imperial">Imperial grey</button>
+        <button type="button" class="seg-btn" data-livery="republic">Republic crimson</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <label class="slider-row">
+        <span>Sun azimuth offset</span>
+        <output class="mono" id="val-sun">0°</output>
+      </label>
+      <input type="range" id="ctrl-sun" min="-65" max="65" step="1" value="0" />
+    </div>
+
+    <div class="drawer-section">
+      <label class="slider-row">
+        <span>Ambient occlusion</span>
+        <output class="mono" id="val-ao">1.55</output>
+      </label>
+      <input type="range" id="ctrl-ao" min="0" max="3.5" step="0.05" value="1.55" />
+    </div>
+
+    <div class="drawer-section">
+      <label class="slider-row">
+        <span>Surface detail</span>
+        <output class="mono" id="val-weather">1.00</output>
+      </label>
+      <input type="range" id="ctrl-weather" min="0" max="1.4" step="0.05" value="1.0" />
+    </div>
+
+    <div class="drawer-section">
+      <label class="slider-row">
+        <span>AgX halation bloom</span>
+        <output class="mono" id="val-bloom">0.82</output>
+      </label>
+      <input type="range" id="ctrl-bloom" min="0" max="1.8" step="0.04" value="0.82" />
+    </div>
+
+    <div class="drawer-section">
+      <label class="slider-row">
+        <span>Film grain</span>
+        <output class="mono" id="val-grain">0.012</output>
+      </label>
+      <input type="range" id="ctrl-grain" min="0" max="0.03" step="0.002" value="0.012" />
+    </div>
+
+    <div class="drawer-checks">
+      <label class="check-row">
+        <input type="checkbox" id="ctrl-post" checked />
+        <span>AgX post-processing</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="ctrl-ao-on" checked />
+        <span>Denoised N8AO shadows</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="ctrl-dof" />
+        <span>Telephoto rack-focus DoF</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="ctrl-scope" checked />
+        <span>2.39:1 cinema frame</span>
+      </label>
+    </div>
+  </aside>
+
+  <!-- Signature Mono Sequence Rail -->
+  <aside class="depth-rail" aria-hidden="true">
+    <span class="depth-index mono" id="depth-index">01 / 05</span>
+    <div class="depth-track">
+      <div class="depth-fill" id="depth-fill"></div>
+    </div>
+    <span class="depth-caption" id="depth-caption">Overview</span>
+  </aside>
+
+  <!-- Scrollable 5-Act Portfolio -->
+  <main class="story">
+    <!-- ACT 1: OVERVIEW -->
+    <section id="act-arrival" class="act act-hero" data-chapter="Overview" data-index="0">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Systems, AI, and orbital data</h1>
+          <p class="hero-sub">
+            Systems engineer and AI &amp; Data Science undergraduate building LiDAR edge perception,
+            lunar hyperspectral pipelines, and production hardware control software.
+          </p>
+          <div class="action-row">
+            <a href="#act-work" class="btn-primary">View selected work</a>
+            <a href="https://github.com/Pras2005" target="_blank" rel="noreferrer" class="btn-secondary">GitHub</a>
+          </div>
+        </div>
+
+        <div class="hero-foot">
+          <span class="scroll-cue mono">Scroll to explore · Escort cruisers jump autonomously</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: SELECTED WORK (Orbital Sunrise Terminator Sweep + Hover Spotlight) -->
+    <section id="act-work" class="act act-left" data-chapter="Work" data-index="1">
+      <div class="prose-block">
+        <h2>Selected work</h2>
+        <p class="section-lead">
+          Production hardware telemetry, agentic databases, and real-time vision. Hover any build to spotlight a vessel in orbit.
+        </p>
+
+        <ul class="work-list">
+          <li class="work-row" data-ship="flagship" data-offset="-0.02">
+            <div class="work-meta">
+              <h3>TEMS LiDAR Edge Perception</h3>
+              <span class="mono">2026</span>
+            </div>
+            <p>Direct Go TCP/CoLa-B acquisition for SICK TiM240 scanners with Python DBSCAN volumetric clustering for BKT Tyres.</p>
+          </li>
+
+          <li class="work-row" data-ship="portEscort" data-offset="0.015">
+            <div class="work-meta">
+              <h3>FWT T-6 Friction Welding Controller</h3>
+              <span class="mono">2026</span>
+            </div>
+            <p>Unified C# WPF controller replacing legacy LabVIEW SCADA, interfacing directly with Advantech PCI DAQ hardware.</p>
+          </li>
+
+          <li class="work-row" data-ship="starboardEscort" data-offset="0.03">
+            <div class="work-meta">
+              <h3>SpeakQL Agentic NL-to-SQL</h3>
+              <span class="mono">2025</span>
+            </div>
+            <p>Zero-framework Python ReAct agent with dynamic schema introspection and PostgreSQL error self-correction at 92% accuracy.</p>
+          </li>
+
+          <li class="work-row" data-ship="outerEscort" data-offset="0.045">
+            <div class="work-meta">
+              <h3>Sparrow &amp; Dermafy</h3>
+              <span class="mono">2025</span>
+            </div>
+            <p>Sub-millisecond FastAPI + Keras LSTM RF signal telemetry streams alongside a Django + YOLO clinical vision platform.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ACT 3: ORBITAL RESEARCH & SYSTEMS (Locked onto Planet Horizon + Shining Background ISD-II Shot) -->
+    <section id="act-research" class="act act-left" data-chapter="Research" data-index="2">
+      <div class="prose-block">
+        <h2>Orbital &amp; spatial research</h2>
+        <p>
+          Open-source planetary spectroscopy and industrial backend engineering, from 10+ GB lunar datacubes to 99%+ uptime production workloads.
+        </p>
+
+        <dl class="craft-notes">
+          <div>
+            <dt>proqub — Chandrayaan-2 IIRS pipeline</dt>
+            <dd>Open-source PyPI package (Python, GDAL, Spectral) performing radiance-to-reflectance conversion and thermal correction across 10+ GB lunar hyperspectral datacubes.</dd>
+          </div>
+          <div>
+            <dt>Lunar 3 µm hydration preprints · FOSS4G 2026</dt>
+            <dd>
+              First-author on two 2026 <a class="inline-link" href="https://doi.org/10.22541/essoar.15008208/v1" target="_blank" rel="noreferrer">ESS Open Archive</a> preprints isolating dual-mode photometric and thermodynamic artifacts; selected for FOSS4G International Conference 2026.
+            </dd>
+          </div>
+          <div>
+            <dt>Freelance systems engineering (Jul 2025 – Present)</dt>
+            <dd>Shipping Go, FastAPI, Django, and C# industrial platforms on GCP, DigitalOcean, and Linux Systemd for manufacturing clients.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ACT 4: TECHNICAL BACKGROUND & RECOGNITION (Backlit Bridge Silhouette Eclipse) -->
+    <section id="act-background" class="act act-right" data-chapter="Background" data-index="3">
+      <div class="prose-block">
+        <h2>Background &amp; stack</h2>
+        <p>
+          B.Tech in Artificial Intelligence &amp; Data Science at K. K. Wagh Institute (Nashik, 2023–2027). Club Lead at FOSS Club KKWIEER.
+        </p>
+
+        <dl class="craft-notes">
+          <div>
+            <dt>Languages &amp; systems</dt>
+            <dd>Python, Go, C++, C, C# (.NET), SQL, TypeScript · TCP/IP binary protocols, Advantech PCI DAQ, SICK LiDAR, Linux Systemd.</dd>
+          </div>
+          <div>
+            <dt>AI, vision &amp; backend</dt>
+            <dd>PyTorch, TensorFlow, YOLO, OpenCV, ReAct agents, RAG, FastAPI, Django, PostgreSQL, Redis, Docker, GDAL, Rasterio.</dd>
+          </div>
+          <div>
+            <dt>Recognition</dt>
+            <dd>1st Prize AICTE Innovation Cell (2025) · Runner-Up Smart India Hackathon (2025) · 1st Prize KBT Expo (2024) · Selected FOSS4G (2026).</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ACT 5: CONTACT (Stern Ignition From Darkness) -->
+    <section id="act-contact" class="act act-contact" data-chapter="Contact" data-index="4">
+      <div class="prose-block">
+        <h2>Get in touch</h2>
+        <p>
+          Available for systems engineering, applied AI, and spatial data roles or focused freelance industrial software builds.
+        </p>
+
+        <div class="action-row">
+          <a href="mailto:prasaddesale05@gmail.com" class="btn-primary">prasaddesale05@gmail.com</a>
+          <a href="https://linkedin.com/in/prasad-desale-099a45288" target="_blank" rel="noreferrer" class="btn-secondary">LinkedIn</a>
+          <a href="https://github.com/Pras2005" target="_blank" rel="noreferrer" class="btn-secondary">GitHub</a>
+        </div>
+
+        <footer class="credits">
+          Nashik, India · +91 9561393246 · Starship models via Sketchfab CC Attribution &amp; Free Standard (Venator by ForkyForklift; Imperial-Class Star Destroyer).
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+.DS_Store
+*.log
+
+# Raw unoptimized CAD source GLBs (143 MB total — kept locally for re-baking or Blender Cycles)
+/imperial_class_star_destroyer.glb
+/venator_class_star_destroyer.glb
+
+# Offline Blender renders
+blender/renders/
