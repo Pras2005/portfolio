@@ -826,35 +826,20 @@ body.is-scope .depth-rail {
   }
 
   .act {
-    padding: 36vh 24px 64px;
-    justify-content: flex-end;
-  }
-
-  .act-hero {
-    padding-top: 40vh;
-    padding-bottom: 48px;
-  }
-
-  .hero-copy {
-    margin-top: auto;
-    margin-bottom: 16px;
-  }
-
-  .act-hero::before,
-  .act-left::before,
-  .act-right::before,
-  .act-contact::before {
-    background: linear-gradient(
-      180deg,
-      rgba(2, 3, 5, 0) 0%,
-      rgba(2, 3, 5, 0.25) 28%,
-      rgba(2, 3, 5, 0.86) 52%,
-      rgba(2, 3, 5, 0.96) 100%
-    );
+    padding: 96px 24px 64px;
   }
 
   .act-right {
     align-items: flex-start;
+  }
+
+  .act-right::before {
+    background: linear-gradient(
+      90deg,
+      rgba(2, 3, 5, 0.86) 0%,
+      rgba(2, 3, 5, 0.44) 44%,
+      rgba(2, 3, 5, 0) 76%
+    );
   }
 
   .depth-rail {

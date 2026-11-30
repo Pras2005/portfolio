@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "headers": [
     {
-      "source": "/cinema/(.*)",
+      "source": "/models/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
