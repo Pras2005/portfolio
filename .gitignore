@@ -5,9 +5,10 @@ dist/
 .DS_Store
 *.log
 
-# Raw unoptimized CAD source GLBs (143 MB total — kept locally for re-baking or Blender Cycles)
+# Raw & Meshopt CAD GLBs (kept locally for Blender Cycles re-rendering — not shipped to Vercel)
 /imperial_class_star_destroyer.glb
 /venator_class_star_destroyer.glb
+public/models/
 
-# Offline Blender renders
+# Offline Blender temporary preview renders
 blender/renders/

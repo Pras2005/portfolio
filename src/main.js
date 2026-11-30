@@ -1,5 +1,5 @@
 import './style.css';
-import { ImperiumDirector } from './cinema/director.js';
+import { CyclesVFXStage } from './cinema/cyclesStage.js';
 
 const canvas = document.getElementById('stage');
 const loader = document.getElementById('loader');
@@ -17,13 +17,10 @@ const soundToggle = document.getElementById('sound-toggle');
 const directorToggle = document.getElementById('director-toggle');
 const directorDrawer = document.getElementById('director-drawer');
 const directorClose = document.getElementById('director-close');
-
-const flagshipBtns = Array.from(document.querySelectorAll('[data-flagship]'));
 const liveryBtns = Array.from(document.querySelectorAll('[data-livery]'));
-const qualityBtns = Array.from(document.querySelectorAll('[data-quality]'));
 const fpsReadout = document.getElementById('fps-readout');
 
-const director = new ImperiumDirector(canvas, {
+const director = new CyclesVFXStage(canvas, {
   onProgress(pct, label) {
     loaderFill.style.transform = `scaleX(${pct / 100})`;
     loaderPercent.textContent = `${pct}%`;
@@ -35,13 +32,13 @@ const director = new ImperiumDirector(canvas, {
     loaderStatus.textContent = 'Ready';
     setTimeout(() => {
       loader.classList.add('is-hidden');
-    }, 220);
+    }, 120);
   },
   onFps(fps) {
     if (fpsReadout) fpsReadout.textContent = `${fps} fps`;
   },
   onError() {
-    loaderStatus.textContent = 'Failed to load 3D assets';
+    loaderStatus.textContent = 'Failed to load orbital plate';
   }
 });
 
@@ -111,27 +108,7 @@ directorToggle.addEventListener('click', () => {
 });
 directorClose.addEventListener('click', () => setDrawerOpen(false));
 
-// Flagship switcher
-flagshipBtns.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const key = btn.dataset.flagship;
-    director.swapFlagship(key);
-    flagshipBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.flagship === key));
-  });
-});
-
-// Render quality preset (Fast integrated GPU vs Cinema)
-qualityBtns.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const mode = btn.dataset.quality;
-    director.setQualityPreset(mode);
-    qualityBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.quality === mode));
-    const dofCb = document.getElementById('ctrl-dof');
-    if (dofCb) dofCb.checked = mode === 'cinema';
-  });
-});
-
-// Venator finish switcher
+// Venator escort cutout livery switcher
 liveryBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
     const mode = btn.dataset.livery;
@@ -140,7 +117,7 @@ liveryBtns.forEach((btn) => {
   });
 });
 
-// Selected Work hover -> spotlight + rack-focus onto paired vessel
+// Selected Work hover -> snap paired Cycles escort in / spotlight glow
 document.querySelectorAll('.work-row').forEach((row) => {
   row.addEventListener('mouseenter', () => {
     director.highlightShip(row.dataset.ship);
@@ -164,25 +141,12 @@ function bindRange(id, outId, fmt, fn) {
   });
 }
 
-bindRange('ctrl-sun', 'val-sun', (v) => `${Math.round(v)}°`, (v) => director.setSunOrbit(v));
-bindRange('ctrl-ao', 'val-ao', (v) => v.toFixed(2), (v) => director.post.setAOIntensity(v));
-bindRange('ctrl-weather', 'val-weather', (v) => v.toFixed(2), (v) => director.setWeatherStrength(v));
-bindRange('ctrl-bloom', 'val-bloom', (v) => v.toFixed(2), (v) => director.post.setBloom(v));
-bindRange('ctrl-grain', 'val-grain', (v) => v.toFixed(3), (v) => director.post.setGrain(v));
+bindRange('ctrl-parallax', 'val-parallax', (v) => v.toFixed(2), (v) => director.setParallax(v));
+bindRange('ctrl-grain', 'val-grain', (v) => v.toFixed(3), (v) => director.setGrain(v));
 
-const ctrlPost = document.getElementById('ctrl-post');
-if (ctrlPost) {
-  ctrlPost.addEventListener('change', () => director.post.setEnabled(ctrlPost.checked));
-}
-
-const ctrlAoOn = document.getElementById('ctrl-ao-on');
-if (ctrlAoOn) {
-  ctrlAoOn.addEventListener('change', () => director.post.setAOEnabled(ctrlAoOn.checked));
-}
-
-const ctrlDof = document.getElementById('ctrl-dof');
-if (ctrlDof) {
-  ctrlDof.addEventListener('change', () => director.post.setDofEnabled(ctrlDof.checked));
+const ctrlHyperspace = document.getElementById('ctrl-hyperspace');
+if (ctrlHyperspace) {
+  ctrlHyperspace.addEventListener('change', () => director.setHyperspaceEnabled(ctrlHyperspace.checked));
 }
 
 const ctrlScope = document.getElementById('ctrl-scope');
@@ -190,4 +154,9 @@ if (ctrlScope) {
   ctrlScope.addEventListener('change', () => {
     document.body.classList.toggle('is-scope', ctrlScope.checked);
   });
+}
+
+const ctrlJump = document.getElementById('ctrl-jump');
+if (ctrlJump) {
+  ctrlJump.addEventListener('click', () => director.triggerRandomJump());
 }

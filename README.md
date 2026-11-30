@@ -1,14 +1,14 @@
-# Prasad Desale — Interactive 3D Orbital Portfolio
+# Prasad Desale — Interactive Orbital Portfolio (Blender Cycles + Live Hyperspace VFX)
 
-An interactive 5-act WebGL2 portfolio built with **Three.js**, **pmndrs/postprocessing**, **N8AO**, **Meshopt**, and **Vite**, staged around a pitch-dark solar eclipse reveal across orbital starships.
+A 5-act interactive portfolio pairing a **Blender 5.1 Cycles** raytraced base plate (**AgX + OpenImageDenoise**, 36 WebP frames = **0.69 MB** total) with a **live 60–120 fps 2D Canvas VFX overlay** for autonomous hyperspace warship jumps, micro-scale TIE patrol squadrons, orbital dust, 2.5D mouse parallax, and procedural Web Audio.
 
-![Overview — Arrival Bow](screenshots/01_arrival_bow.png)
+![Overview — Cycles Arrival Bow](screenshots/01_arrival_bow.png)
 
-## Highlights
-- **5-Act Scroll Choreography:** Smooth centripetal camera & solar-terminator progression across **Overview**, **Work**, **Research** (curved planet horizon dome + dual dark-side Imperial-II battleships), **Background**, and **Contact** (stern ion ignition).
-- **Autonomous Hyperspace Fleet Traffic:** Flanking escort cruisers organically jump in and out of hyperspace on randomized orbital intervals; hovering any project row in **Selected Work** immediately spotlights and racks focus onto its paired vessel.
-- **Interactive Scene Controls & Live Audio:** Switch between **Fast (60 fps)** and **Cinema** presets (with live FPS telemetry), swap flagships (**Imperial** ↔ **Venator**) and hull finishes (**Imperial grey** ↔ **Republic crimson**), adjust live lighting/post passes, or enable the procedural Web Audio orbital soundscape.
-- **Integrated-GPU Optimization Pipeline:** Pre-merged, normal-preserving Meshopt Hero + creased-normal LOD `.glb` assets (`scripts/optimize_hulls.mjs`), zero-noise sky dome, 3-octave planet shader, shared 2-call hull weathering shader, and half-res denoised N8AO.
+## Architecture & Performance
+- **Instant First Paint (~730 ms):** Decodes `frame_000.webp` (**10.5 KB**) first, dismisses the loader immediately, and progressively streams the remaining 35 Cycles WebP frames + 4 alpha-transparent Cycles escort cutouts (**765 KB** total media, **6.4 KB** gzipped JS bundle — zero WebGL memory overhead on desktop or mobile).
+- **Live Autonomous Hyperspace Overlay (`src/cinema/cyclesStage.js`):** Lighting-matched transparent Cycles warship cutouts (`isd_right`, `isd_left`, `venator_grey`, `venator_crimson`) snap in and out of hyperspace autonomously with white-blue warp stretch streaks, radial flashes, and Web Audio sub-bass whooshes.
+- **Responsive Desktop & Mobile Framing:** Native `2.39:1` scope presentation on desktop; dedicated upper-sky plate framing + vertical readability scrim on portrait mobile (`<= 820px`).
+- **Offline Cycles Pipeline (`blender/render_portfolio.py`):** Reproducible Blender 5.1 headless script rendering all 36 frames and 4 transparent escort cutouts with Cycles ambient occlusion, varied pinpoint tungsten windows, procedural orbital planet limb, and AgX compositor glare.
 
 ![Research — Planet Horizon & Dual Dark-Side Battleships](screenshots/03_trench_skim.png)
 
@@ -26,9 +26,5 @@ npm run build
 npm run preview
 ```
 
-## Deploy to Vercel
-This repository includes [`vercel.json`](vercel.json) with Vite auto-detection and immutable caching headers for `/models/*` and `/assets/*`. Import the repo directly in Vercel and click **Deploy**.
-
 ## Credits & Attribution
 - **Starship 3D Assets:** Sketchfab CC Attribution & Free Standard (Venator by ForkyForklift; Imperial-Class Star Destroyer).
-- **Offline Cycles Script:** Optional Blender 4.0+ headless renderer included in `blender/render_cycles.py`.

@@ -9,13 +9,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body class="is-scope">
-  <canvas id="stage" aria-label="Interactive 3D orbital starship showcase"></canvas>
+  <canvas id="stage" aria-label="Interactive Blender Cycles orbital showcase with live hyperspace traffic"></canvas>
 
   <!-- 2.39:1 Theatrical Scope Frame -->
   <div class="scope-bar scope-top" aria-hidden="true"></div>
   <div class="scope-bar scope-bottom" aria-hidden="true"></div>
 
-  <!-- Loader -->
+  <!-- Loader (dismisses immediately once frame_000.webp ~35 KB decodes) -->
   <div id="loader" class="loader" role="status" aria-live="polite">
     <div class="loader-inner">
       <div class="loader-title">Prasad Desale</div>
@@ -23,7 +23,7 @@
         <div class="loader-fill" id="loader-fill"></div>
       </div>
       <div class="loader-meta">
-        <span id="loader-status">Loading orbital scene</span>
+        <span id="loader-status">Loading orbital plate</span>
         <span class="mono" id="loader-percent">0%</span>
       </div>
     </div>
@@ -62,23 +62,7 @@
     </div>
 
     <div class="drawer-section">
-      <span class="drawer-label">Render quality</span>
-      <div class="seg-row">
-        <button type="button" class="seg-btn is-active" data-quality="fast">Fast (60 fps)</button>
-        <button type="button" class="seg-btn" data-quality="cinema">Cinema</button>
-      </div>
-    </div>
-
-    <div class="drawer-section">
-      <span class="drawer-label">Flagship hull</span>
-      <div class="seg-row">
-        <button type="button" class="seg-btn is-active" data-flagship="imperial">Imperial</button>
-        <button type="button" class="seg-btn" data-flagship="venator">Venator</button>
-      </div>
-    </div>
-
-    <div class="drawer-section">
-      <span class="drawer-label">Venator finish</span>
+      <span class="drawer-label">Venator escort finish</span>
       <div class="seg-row">
         <button type="button" class="seg-btn is-active" data-livery="imperial">Imperial grey</button>
         <button type="button" class="seg-btn" data-livery="republic">Republic crimson</button>
@@ -87,61 +71,33 @@
 
     <div class="drawer-section">
       <label class="slider-row">
-        <span>Sun azimuth offset</span>
-        <output class="mono" id="val-sun">0°</output>
+        <span>2.5D camera parallax</span>
+        <output class="mono" id="val-parallax">1.00</output>
       </label>
-      <input type="range" id="ctrl-sun" min="-65" max="65" step="1" value="0" />
+      <input type="range" id="ctrl-parallax" min="0" max="1.8" step="0.05" value="1.0" />
     </div>
 
     <div class="drawer-section">
       <label class="slider-row">
-        <span>Ambient occlusion</span>
-        <output class="mono" id="val-ao">1.55</output>
+        <span>35mm film grain</span>
+        <output class="mono" id="val-grain">0.032</output>
       </label>
-      <input type="range" id="ctrl-ao" min="0" max="3.5" step="0.05" value="1.55" />
-    </div>
-
-    <div class="drawer-section">
-      <label class="slider-row">
-        <span>Surface detail</span>
-        <output class="mono" id="val-weather">1.00</output>
-      </label>
-      <input type="range" id="ctrl-weather" min="0" max="1.4" step="0.05" value="1.0" />
-    </div>
-
-    <div class="drawer-section">
-      <label class="slider-row">
-        <span>AgX halation bloom</span>
-        <output class="mono" id="val-bloom">0.82</output>
-      </label>
-      <input type="range" id="ctrl-bloom" min="0" max="1.8" step="0.04" value="0.82" />
-    </div>
-
-    <div class="drawer-section">
-      <label class="slider-row">
-        <span>Film grain</span>
-        <output class="mono" id="val-grain">0.012</output>
-      </label>
-      <input type="range" id="ctrl-grain" min="0" max="0.03" step="0.002" value="0.012" />
+      <input type="range" id="ctrl-grain" min="0" max="0.07" step="0.004" value="0.032" />
     </div>
 
     <div class="drawer-checks">
       <label class="check-row">
-        <input type="checkbox" id="ctrl-post" checked />
-        <span>AgX post-processing</span>
-      </label>
-      <label class="check-row">
-        <input type="checkbox" id="ctrl-ao-on" checked />
-        <span>Denoised N8AO shadows</span>
-      </label>
-      <label class="check-row">
-        <input type="checkbox" id="ctrl-dof" />
-        <span>Telephoto rack-focus DoF</span>
+        <input type="checkbox" id="ctrl-hyperspace" checked />
+        <span>Autonomous hyperspace overlay</span>
       </label>
       <label class="check-row">
         <input type="checkbox" id="ctrl-scope" checked />
         <span>2.39:1 cinema frame</span>
       </label>
+    </div>
+
+    <div class="drawer-foot">
+      <button type="button" class="btn-secondary drawer-action" id="ctrl-jump">Trigger hyperspace jump</button>
     </div>
   </aside>
 
@@ -162,8 +118,8 @@
         <div class="hero-copy">
           <h1>Systems, AI, and orbital data</h1>
           <p class="hero-sub">
-            Systems engineer and AI &amp; Data Science undergraduate building LiDAR edge perception,
-            lunar hyperspectral pipelines, and production hardware control software.
+            AI, data, and systems engineer (B.Tech 2027 · CGPA 7.9) building zero-copy POSIX IPC
+            engines, AST-guarded agents, SICK LiDAR telemetry, and lunar hyperspectral pipelines.
           </p>
           <div class="action-row">
             <a href="#act-work" class="btn-primary">View selected work</a>
@@ -172,98 +128,98 @@
         </div>
 
         <div class="hero-foot">
-          <span class="scroll-cue mono">Scroll to explore · Escort cruisers jump autonomously</span>
+          <span class="scroll-cue mono">Scroll to explore · Cycles raytraced plate + live hyperspace traffic</span>
         </div>
       </div>
     </section>
 
-    <!-- ACT 2: SELECTED WORK (Orbital Sunrise Terminator Sweep + Hover Spotlight) -->
+    <!-- ACT 2: SELECTED WORK -->
     <section id="act-work" class="act act-left" data-chapter="Work" data-index="1">
       <div class="prose-block">
         <h2>Selected work</h2>
         <p class="section-lead">
-          Production hardware telemetry, agentic databases, and real-time vision. Hover any build to spotlight a vessel in orbit.
+          Zero-copy IPC, deterministic execution, industrial hardware telemetry, and guarded AI agents.
         </p>
 
         <ul class="work-list">
           <li class="work-row" data-ship="flagship" data-offset="-0.02">
             <div class="work-meta">
-              <h3>TEMS LiDAR Edge Perception</h3>
+              <h3>AHP (LunaSpectra) — Hyperspectral &amp; POSIX IPC</h3>
               <span class="mono">2026</span>
             </div>
-            <p>Direct Go TCP/CoLa-B acquisition for SICK TiM240 scanners with Python DBSCAN volumetric clustering for BKT Tyres.</p>
+            <p>Hybrid Python–Go engine using zero-copy /dev/shm + mmap() IPC for 3×–10.6× speedups on Chandrayaan-2 IIRS/M³ scenes under 2.4 GB RSS.</p>
           </li>
 
           <li class="work-row" data-ship="portEscort" data-offset="0.015">
             <div class="work-meta">
-              <h3>FWT T-6 Friction Welding Controller</h3>
+              <h3>MER — Deterministic Market Execution Engine</h3>
               <span class="mono">2026</span>
             </div>
-            <p>Unified C# WPF controller replacing legacy LabVIEW SCADA, interfacing directly with Advantech PCI DAQ hardware.</p>
+            <p>Quant backtesting and replay engine with msgspec causal chains for byte-identical replay, circuit breakers, Monte Carlo, and hypothesis tests.</p>
           </li>
 
           <li class="work-row" data-ship="starboardEscort" data-offset="0.03">
             <div class="work-meta">
-              <h3>SpeakQL Agentic NL-to-SQL</h3>
-              <span class="mono">2025</span>
+              <h3>TEMS LiDAR &amp; FWT T-6 Industrial Control</h3>
+              <span class="mono">2026</span>
             </div>
-            <p>Zero-framework Python ReAct agent with dynamic schema introspection and PostgreSQL error self-correction at 92% accuracy.</p>
+            <p>Direct Go CoLa-B TCP SICK TiM240 LiDAR perception (DBSCAN + pg_notify) for BKT Tyres, plus C# WPF Advantech PCI DAQ SCADA replacement.</p>
           </li>
 
           <li class="work-row" data-ship="outerEscort" data-offset="0.045">
             <div class="work-meta">
-              <h3>Sparrow &amp; Dermafy</h3>
-              <span class="mono">2025</span>
+              <h3>SpeakQL, OmniRAG &amp; Sparrow 2.4 GHz RF</h3>
+              <span class="mono">2025–2026</span>
             </div>
-            <p>Sub-millisecond FastAPI + Keras LSTM RF signal telemetry streams alongside a Django + YOLO clinical vision platform.</p>
+            <p>AST-guarded ReAct NL-to-SQL (92% accuracy), PII-filtered pgvector RAG with LLM-as-Judge evals, and ESP32 + NRF24L01 RF LSTM streaming.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- ACT 3: ORBITAL RESEARCH & SYSTEMS (Locked onto Planet Horizon + Shining Background ISD-II Shot) -->
+    <!-- ACT 3: ORBITAL RESEARCH & SYSTEMS -->
     <section id="act-research" class="act act-left" data-chapter="Research" data-index="2">
       <div class="prose-block">
         <h2>Orbital &amp; spatial research</h2>
         <p>
-          Open-source planetary spectroscopy and industrial backend engineering, from 10+ GB lunar datacubes to 99%+ uptime production workloads.
+          Open-source planetary spectroscopy and production systems engineering, from 10+ GB lunar datacubes to 99%+ uptime industrial backends.
         </p>
 
         <dl class="craft-notes">
           <div>
             <dt>proqub — Chandrayaan-2 IIRS pipeline</dt>
-            <dd>Open-source PyPI package (Python, GDAL, Spectral) performing radiance-to-reflectance conversion and thermal correction across 10+ GB lunar hyperspectral datacubes.</dd>
+            <dd>Published on PyPI (Python, NumPy, GDAL, Spectral, Rasterio) for radiance-to-reflectance conversion, destriping, solar-geometry, and thermal correction across 10+ GB cubes.</dd>
           </div>
           <div>
             <dt>Lunar 3 µm hydration preprints · FOSS4G 2026</dt>
             <dd>
-              First-author on two 2026 <a class="inline-link" href="https://doi.org/10.22541/essoar.15008208/v1" target="_blank" rel="noreferrer">ESS Open Archive</a> preprints isolating dual-mode photometric and thermodynamic artifacts; selected for FOSS4G International Conference 2026.
+              Primary author of two 2026 <a class="inline-link" href="https://doi.org/10.22541/essoar.15008208/v1" target="_blank" rel="noreferrer">ESS Open Archive</a> preprints isolating dual-mode photometric cascade and thermodynamic artifacts; selected for FOSS4G 2026.
             </dd>
           </div>
           <div>
-            <dt>Freelance systems engineering (Jul 2025 – Present)</dt>
-            <dd>Shipping Go, FastAPI, Django, and C# industrial platforms on GCP, DigitalOcean, and Linux Systemd for manufacturing clients.</dd>
+            <dt>Freelance Developer &amp; Systems Engineer (Jul 2025 – Present)</dt>
+            <dd>Shipping Go, FastAPI, Django, and C# industrial platforms for BKT Tyres and manufacturing clients on GCP, DigitalOcean, and Linux Systemd at 99%+ uptime.</dd>
           </div>
         </dl>
       </div>
     </section>
 
-    <!-- ACT 4: TECHNICAL BACKGROUND & RECOGNITION (Backlit Bridge Silhouette Eclipse) -->
+    <!-- ACT 4: TECHNICAL BACKGROUND & RECOGNITION -->
     <section id="act-background" class="act act-right" data-chapter="Background" data-index="3">
       <div class="prose-block">
         <h2>Background &amp; stack</h2>
         <p>
-          B.Tech in Artificial Intelligence &amp; Data Science at K. K. Wagh Institute (Nashik, 2023–2027). Club Lead at FOSS Club KKWIEER.
+          B.Tech in Artificial Intelligence &amp; Data Science at K. K. Wagh Institute (CGPA 7.9 / 10.0 · 2023–2027 · Open to Relocation). Club Lead, FOSS Club KKWIEER.
         </p>
 
         <dl class="craft-notes">
           <div>
-            <dt>Languages &amp; systems</dt>
-            <dd>Python, Go, C++, C, C# (.NET), SQL, TypeScript · TCP/IP binary protocols, Advantech PCI DAQ, SICK LiDAR, Linux Systemd.</dd>
+            <dt>Systems, IPC &amp; hardware</dt>
+            <dd>Go, C++, C, C# (.NET), Python · POSIX /dev/shm, zero-copy mmap, TCP binary protocols, SICK CoLa-B LiDAR, Advantech PCI DAQ, ESP32, NRF24L01, Systemd, GDB/Valgrind.</dd>
           </div>
           <div>
-            <dt>AI, vision &amp; backend</dt>
-            <dd>PyTorch, TensorFlow, YOLO, OpenCV, ReAct agents, RAG, FastAPI, Django, PostgreSQL, Redis, Docker, GDAL, Rasterio.</dd>
+            <dt>AI agents, vision &amp; data</dt>
+            <dd>ReAct from scratch, AST validation, PII guardrails, LLM-as-Judge, MCP, PyTorch, YOLO, FastAPI, Django, PostgreSQL (pgvector, pg_notify), Redis, msgspec, GDAL, Docker.</dd>
           </div>
           <div>
             <dt>Recognition</dt>
@@ -273,12 +229,12 @@
       </div>
     </section>
 
-    <!-- ACT 5: CONTACT (Stern Ignition From Darkness) -->
+    <!-- ACT 5: CONTACT -->
     <section id="act-contact" class="act act-contact" data-chapter="Contact" data-index="4">
       <div class="prose-block">
         <h2>Get in touch</h2>
         <p>
-          Available for systems engineering, applied AI, and spatial data roles or focused freelance industrial software builds.
+          Open to relocation for systems engineering, applied AI, and spatial data roles, or focused freelance industrial software builds.
         </p>
 
         <div class="action-row">
@@ -288,7 +244,7 @@
         </div>
 
         <footer class="credits">
-          Nashik, India · +91 9561393246 · Starship models via Sketchfab CC Attribution &amp; Free Standard (Venator by ForkyForklift; Imperial-Class Star Destroyer).
+          Nashik, India (Open to Relocation) · +91 9561393246 · Starship models via Sketchfab CC Attribution &amp; Free Standard (Venator by ForkyForklift; Imperial-Class Star Destroyer).
         </footer>
       </div>
     </section>
